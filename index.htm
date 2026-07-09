@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+    <link href="./output.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <link rel="stylesheet" href="style.css"/>
+    <title>Yummy w Json</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .side {
+            background: #fff;
+            position: fixed;
+            padding: 10px;
+            width: 300px;
+            height: 100vh;
+            left: -300px;
+            top: 0;
+            transition: .9s;
+        }
+        .side ul {
+            display: flex;
+            flex-direction: column;
+            list-style-type: none;
+            color: black;
+            padding: 10px;
+            font-size: bold;
+            gap: 15px;
+        }
+        #sidebar.active {left: 0;}
+    </style>
+</head>
+<body>
+    <header>
+        <div class=" lg:max-w-[1300px] m-auto">
+            <div class=" bg-[white]">
+                <div class="flex  justify-between  p-4 ">
+                    <h1 class="flex text-[30px] font-bold text-[#37373f]  "><a href="">Yummy<span class="text-[#d53535]">.</span></a></h1>
+                    <div class="hidden sm:hidden md:flex lg:flex pr-[30px]">
+                        <ul id="menuListbar" class="flex justify-center items-center gap-6 font-bold"></ul>
+                    </div>
+                    <button class="bg-[#d53535] px-3 py-1 rounded-full cursor-pointer text-white text-[16px] ">Book a Table</button>
+                    <div class="flex sm:flex md:hidden lg:hidden items-center justify-center  ">
+                        <i onclick="side()" class="fa-solid fa-bars text-[20px]"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-[#f2f2f2]">
+            <div class=" lg:max-w-[1300px] m-auto">
+                <div class="block sm:block md:flex lg:flex py-[4em] max-w-[95%] m-auto ">
+                    <div class="flex sm:flex md:hidden lg:hidden w-[80%] m-auto">
+                        <img src="img/hero-img.png" class="vert-move" alt="Sekil 1"/>
+                    </div>
+                    <div class="w-[90%] m-auto pt-[20px] sm:w-[90%] sm:m-auto sm:pt-[20px]  ">
+                        <h1 class="text-[30px] font-bold text-[#37373f]">Enjoy Your Healthy Delicious Food</h1>
+                        <p class="text-[18px] mb-[30px]  text-[#5f687b]">We are team of talented designers making websites with Tailwind</p>
+                        <div>
+                            <button class="bg-[#d53535] px-3 py-1 mr-7 rounded-full cursor-pointer text-white text-[16px] ">Book a Table</button>
+                            <a href=""><i class="fa-solid fa-circle-play text-[#d53535]  text-[20px] flex justify-center items-center"></i>Watch Video</a>
+                        </div>
+                    </div>
+                    <div class="hidden sm:hidden md:flex lg:flex">
+                        <img src="img/hero-img.png" class="vert-move" alt="Sekil 2"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style=" background-color: #f2f2f2; " class="side  sm:flex md:hidden lg:hidden" id="sidebar">
+            <h1 class="flex text-[30px] font-bold text-[#37373f]  "><a href="">Yummy<span class="text-[#d53535]">.</span></a></h1>
+            <ul id="sideMenu" class="text-[#d53535] ml-6">
+            </ul>
+        </div>
+    </header>
+    <main>
+        <div data-aos="fade-up" data-aos-duration="3000" class=" lg:max-w-[1300px] m-auto">
+            <div class="text-center pt-10">
+                <p class="text-[13px] text-[#9092a9]">About Us</p>
+                <h1 class="text-[48px] text-[#37373f]">LEARN MORE <span class="text-[#d53535]">ABOUT US</span></h1>
+            </div>
+            <div class="pb-20 pt-10">
+                <div class="block sm:block md:flex lg:flex justify-center items-center gap-10">
+                    <div class=" w-[90%] sm:w-[90%] md:w-[60%] lg:w-[70%] m-auto">
+                        <img src="img/about.jpg" alt="Sekil 3"/>
+                        <div class="border-[3px] text-center mt-4">
+                            <h1 class="py-1 pt-3 text-[24px] font-bold text-[#37373f]">Book a Table</h1>
+                            <h2 class="py-1 pb-3 text-[28px] text-[#d53535] font-bold">+1 1111 11111 11</h2>
+                        </div>
+                    </div>
+                    <div class=" w-[90%] sm:w-[90%] md:w-[45%] lg:w-[45%] m-auto ">
+                        <p class="italic opacity-50  px-[10px]">Lorem ipsum dolor sit amet, consectetur adipiscing,sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <ul>
+                            <li class="py-[10px] px-[10px]"><i class="fa-solid fa-circle-chevron-down text-[#d53535] text-[25px]"></i>Ullamco laboris nisi ut aliquip ex ea commodo consequat.</li>
+                            <li class="py-[10px] px-[10px]"><i
+                                    class="fa-solid fa-circle-chevron-down text-[#d53535] text-[25px] "></i>Duis aute irure dolor in reprehenderit in voluptate velit.</li>
+                            <li class="py-[10px] px-[10px]"><i
+                                    class="fa-solid fa-circle-chevron-down text-[#d53535] text-[25px]"></i>Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in in voluptate trideta storacalaperda mastiro dolore eu fugiat nulla pariatur.</li>
+                        </ul>
+                        <p class="py-[10px] px-[10px]">Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident</p>
+                        <img src="img/about-2.jpg" alt="Sekil 4" style="height: 250px; width: 100%; object-fit: cover;"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div  class="bg-[#f2f2f2]" data-aos="fade-up" data-aos-duration="3000">
+            <div class=" lg:max-w-[1300px] m-auto">
+                <div id="chooseNamNam" class="block sm:block  md:flex lg:flex py-[40px] gap-4 ">
+                    <div class=" bg-red-600 w-[90%] sm:w-[90%] md:w-[32%] lg:w-[32%] text-center m-auto ">
+                        <div class="pt-[20px]">
+                        </div>
+                        <h1 class="font-bold pb-[20px] py-[10px] text-white text-[25px]">Why Choose Yummy</h1>
+                        <p class=" pb-[40px] py-[15px] px-[10px]  text-white ">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit Asperiores dolores sed et. Tenetur quia eos. Autem tempore quibusdam vel necessitatibus optio ad corporis.</p>
+                        <a class="text-white" href="">Learn More ></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div data-aos="fade-up" data-aos-duration="3000" class="  h-[100%]">
+            <img src="img/s.png" class="h-full w-full object-cover bg-cover bg-center" alt="Sekl 5"/>
+        </div>
+        <div data-aos="fade-up" data-aos-duration="3000" class=" lg:max-w-[1300px] m-auto">
+            <div class="text-center pt-10">
+                <p class="text-[14px] text-[#9092a9]">Our Menu</p>
+                <h1 class="text-[48px] text-[#37373f]">CHECK OUR <span class="text-[#d53535]">YUMMY MENU</span></h1>
+            </div>
+            <div class="text-center py-[10px] pb-[20px] pt-10 text-[20px] m-auto">
+                <a href="" class="px-[10px]">Starters</a>
+                <a href="" class="px-[10px]">Breakfast</a>
+                <a href="" class="px-[10px]">Lunch</a>
+                <a href="" class="px-[10px]">Dinner</a>
+            </div>
+            <div>
+                <div class="text-center mt-2">
+                    <p class="text-[15px] text-[#9092a9]">MENU</p>
+                    <h1 class="text-[40px] text-[#d53535]">STARTERS</h1>
+                </div>
+                <div id="foods" class="block sm:block md:flex lg:flex  flex-wrap py-[70px]"></div>
+            </div>
+        </div>
+        <div data-aos="fade-up" data-aos-duration="3000">
+            <div class="text-center">
+                <p class="text-[18px] text-[#9092a9]">CHEFS</p>
+                <h1 class="text-[48px] text-[#37373f]">OUR <span class="text-[#d53535]">PROFESSIONAL CHEFS</span></h1>
+            </div>
+            <div class="p-8 my-4">
+                <div class="max-w-6xl max-lg:max-w-3xl max-sm:max-w-sm mx-auto">
+                    <div id="chefsBlock" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
